@@ -18,7 +18,7 @@ public class CraftResultSlot extends Slot
     private int amountCrafted;
 
     public CraftResultSlot (Player player, Container inputInventory, Container inventory, int[] inputSlots, int slot, int x, int y) {
-        super(inventory, slot, x, y);
+        super(inventory, slot, x, y, Slot.Section.RESULT);
 
         this.player = player;
         this.inputSlots = inputSlots;

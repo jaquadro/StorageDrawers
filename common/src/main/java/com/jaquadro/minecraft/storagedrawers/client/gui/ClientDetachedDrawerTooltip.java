@@ -7,7 +7,7 @@ import com.jaquadro.minecraft.storagedrawers.util.CountFormatter;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
@@ -46,7 +46,7 @@ public class ClientDetachedDrawerTooltip implements ClientTooltipComponent
         boolean forceCapCheck = ModCommonConfig.INSTANCE.DRAWERS.detached.forceMaxCapacityCheck.get();
         int bgY = forceCapCheck ? 0 : 24;
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND_SPRITE,
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND_SPRITE,
             pX, pY, 0, bgY, this.backgroundWidth(), this.backgroundHeight(), 128, 64);
 
         renderSlot(pX + 3, pY + 3, graphics, font);

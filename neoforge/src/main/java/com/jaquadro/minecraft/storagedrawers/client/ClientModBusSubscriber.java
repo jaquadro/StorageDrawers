@@ -14,7 +14,10 @@ import com.jaquadro.minecraft.storagedrawers.inventory.DrawerScreen;
 import com.jaquadro.minecraft.storagedrawers.inventory.FramingTableScreen;
 import com.jaquadro.minecraft.storagedrawers.inventory.tooltip.DetachedDrawerTooltip;
 import com.jaquadro.minecraft.storagedrawers.inventory.tooltip.KeyringTooltip;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
@@ -24,9 +27,9 @@ import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.*;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 import java.util.function.Function;
 
@@ -34,19 +37,29 @@ import java.util.function.Function;
 public class ClientModBusSubscriber
 {
     @SubscribeEvent
-    public static void clientSetup(RegisterMenuScreensEvent event) {
-        event.register(ModContainers.DRAWER_CONTAINER_1.get(), DrawerScreen.Slot1::new);
-        event.register(ModContainers.DRAWER_CONTAINER_2.get(), DrawerScreen.Slot2::new);
-        event.register(ModContainers.DRAWER_CONTAINER_4.get(), DrawerScreen.Slot4::new);
-        event.register(ModContainers.DRAWER_CONTAINER_COMP_2.get(), DrawerScreen.Compacting2::new);
-        event.register(ModContainers.DRAWER_CONTAINER_COMP_3.get(), DrawerScreen.Compacting3::new);
-        event.register(ModContainers.FRAMING_TABLE.get(), FramingTableScreen::new);
-    }
-
-    @SubscribeEvent
-    public static void registerEntityRenderers(RegisterRenderers event) {
-        ModBlockEntities.DRAWER_TYPES.forEach(ro -> event.registerBlockEntityRenderer(ro.get(), BlockEntityDrawersRenderer::new));
-        event.registerBlockEntityRenderer(ModBlockEntities.FRAMING_TABLE.get(), BlockEntityFramingRenderer::new);
+    public static void onRegisterClient(RegisterEvent event) {
+        event.register(ClientRegistries.MENU_SCREEN, helper -> {
+            helper.register(BuiltInRegistries.MENU.getKey(ModContainers.DRAWER_CONTAINER_1.get()), (MenuScreens.ScreenConstructor<?, ?>) (MenuScreens.ScreenConstructor<com.jaquadro.minecraft.storagedrawers.inventory.ContainerDrawers, DrawerScreen>) DrawerScreen.Slot1::new);
+            helper.register(BuiltInRegistries.MENU.getKey(ModContainers.DRAWER_CONTAINER_2.get()), (MenuScreens.ScreenConstructor<?, ?>) (MenuScreens.ScreenConstructor<com.jaquadro.minecraft.storagedrawers.inventory.ContainerDrawers, DrawerScreen>) DrawerScreen.Slot2::new);
+            helper.register(BuiltInRegistries.MENU.getKey(ModContainers.DRAWER_CONTAINER_4.get()), (MenuScreens.ScreenConstructor<?, ?>) (MenuScreens.ScreenConstructor<com.jaquadro.minecraft.storagedrawers.inventory.ContainerDrawers, DrawerScreen>) DrawerScreen.Slot4::new);
+            helper.register(BuiltInRegistries.MENU.getKey(ModContainers.DRAWER_CONTAINER_COMP_2.get()), (MenuScreens.ScreenConstructor<?, ?>) (MenuScreens.ScreenConstructor<com.jaquadro.minecraft.storagedrawers.inventory.ContainerDrawers, DrawerScreen>) DrawerScreen.Compacting2::new);
+            helper.register(BuiltInRegistries.MENU.getKey(ModContainers.DRAWER_CONTAINER_COMP_3.get()), (MenuScreens.ScreenConstructor<?, ?>) (MenuScreens.ScreenConstructor<com.jaquadro.minecraft.storagedrawers.inventory.ContainerDrawers, DrawerScreen>) DrawerScreen.Compacting3::new);
+            helper.register(BuiltInRegistries.MENU.getKey(ModContainers.FRAMING_TABLE.get()), (MenuScreens.ScreenConstructor<?, ?>) (MenuScreens.ScreenConstructor<com.jaquadro.minecraft.storagedrawers.inventory.ContainerFramingTable, FramingTableScreen>) FramingTableScreen::new);
+        });
+        event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, helper -> {
+            ModBlockEntities.DRAWER_TYPES.forEach(ro -> helper.register(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(ro.get()),
+                new net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<com.jaquadro.minecraft.storagedrawers.block.tile.BlockEntityDrawers, com.jaquadro.minecraft.storagedrawers.client.renderer.state.DrawersRenderState>() {
+                    @Override
+                    public net.minecraft.client.renderer.blockentity.BlockEntityRenderer<com.jaquadro.minecraft.storagedrawers.block.tile.BlockEntityDrawers, com.jaquadro.minecraft.storagedrawers.client.renderer.state.DrawersRenderState> create(Context ctx) {
+                        return new BlockEntityDrawersRenderer(ctx);
+                    }
+                }));
+            helper.register(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(ModBlockEntities.FRAMING_TABLE.get()),
+                (net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<com.jaquadro.minecraft.storagedrawers.block.tile.BlockEntityFramingTable, com.jaquadro.minecraft.storagedrawers.client.renderer.state.FramingRenderState>) BlockEntityFramingRenderer::new);
+        });
+        event.register(ClientRegistries.ITEM_MODEL_TYPE, helper -> {
+            helper.register(ModConstants.loc("framed_block"), PlatformDecoratedModel.PlatformDecoratedItemModel.Unbaked.MAP_CODEC);
+        });
     }
 
     //@OnlyIn(Dist.CLIENT)
@@ -70,10 +83,7 @@ public class ClientModBusSubscriber
         DrawerModelGeometry.loadGeometryData();
     }
 
-    @SubscribeEvent
-    static void registerItemModels(RegisterItemModelsEvent event) {
-        event.register(ModConstants.loc("framed_block"), PlatformDecoratedModel.PlatformDecoratedItemModel.Unbaked.MAP_CODEC);
-    }
+    // registerItemModels moved into onRegisterClient(RegisterEvent)
 
     @SubscribeEvent
     public static void registerModels(ModelEvent.ModifyBakingResult event) {

@@ -347,7 +347,7 @@ public abstract class BlockDrawers extends FaceSlotBlock implements INetworked, 
                 item.shrink(1);
                 if (item.getCount() <= 0)
                     context.player.getInventory().setItem(context.player.getInventory().getSelectedSlot(), ItemStack.EMPTY);
-                context.level.playSound(null, context.pos, SoundEvents.WOOD_PLACE, SoundSource.PLAYERS, .2f,
+                context.level.playSound(null, context.pos, SoundEvents.ITEM_FRAME_PLACE, SoundSource.PLAYERS, .2f,
                     ((context.level.getRandom().nextFloat() - context.level.getRandom().nextFloat()) * .7f + 1) * 2);
             }
 
@@ -363,7 +363,7 @@ public abstract class BlockDrawers extends FaceSlotBlock implements INetworked, 
                 item.shrink(1);
                 if (item.getCount() <= 0)
                     context.player.getInventory().setItem(context.player.getInventory().getSelectedSlot(), ItemStack.EMPTY);
-                context.level.playSound(null, context.pos, SoundEvents.WOOD_PLACE, SoundSource.PLAYERS, .2f,
+                context.level.playSound(null, context.pos, SoundEvents.ITEM_FRAME_PLACE, SoundSource.PLAYERS, .2f,
                     ((context.level.getRandom().nextFloat() - context.level.getRandom().nextFloat()) * .7f + 1) * 2);
             }
 

@@ -5,7 +5,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -75,7 +75,7 @@ public class DrawerScreen extends AbstractContainerScreen<ContainerDrawers>
     }
 
     @Override
-    protected void extractLabels (GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels (GuiGraphicsExtractor graphics) {
         graphics.text(this.font, this.title, 8, 6, 0xFF404040, false);
         graphics.text(this.font, I18n.get("container.storagedrawers.upgrades"), 8, 75, 0xFF404040, false);
         graphics.text(this.font, this.inventory.getDisplayName().getString(), 8, this.imageHeight - 96 + 2, 0xFF404040, false);
@@ -85,19 +85,19 @@ public class DrawerScreen extends AbstractContainerScreen<ContainerDrawers>
     }
 
     @Override
-    public void extractBackground (GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+    public void extractBackground (GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
         int guiX = (width - imageWidth) / 2;
         int guiY = (height - imageHeight) / 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, background, guiX, guiY, 0, 0, imageWidth, imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, background, guiX, guiY, 0, 0, imageWidth, imageHeight, 256, 256);
 
         List<Slot> storageSlots = menu.getStorageSlots();
         for (Slot slot : storageSlots) {
             if (slot instanceof SlotDrawer sd && sd.getDrawer().isMissing())
-                graphics.blit(RenderPipelines.GUI_TEXTURED, background, guiX + slot.x, guiY + slot.y, smDisabledX, smMissingY, 16, 16, 256, 256);
+                graphics.blit(GuiPipeline.TEXTURED, background, guiX + slot.x, guiY + slot.y, smDisabledX, smMissingY, 16, 16, 256, 256);
             else
-                graphics.blit(RenderPipelines.GUI_TEXTURED, background, guiX + slot.x, guiY + slot.y, smDisabledX, smDisabledY, 16, 16, 256, 256);
+                graphics.blit(GuiPipeline.TEXTURED, background, guiX + slot.x, guiY + slot.y, smDisabledX, smDisabledY, 16, 16, 256, 256);
         }
 
         List<Slot> upgradeSlots = menu.getUpgradeSlots();
@@ -107,17 +107,20 @@ public class DrawerScreen extends AbstractContainerScreen<ContainerDrawers>
                 locked = ucontainer.slotIsLocked(slot.getContainerSlot());
 
             if (locked)
-                graphics.blit(RenderPipelines.GUI_TEXTURED, background, guiX + slot.x, guiY + slot.y, smDisabledX, smDisabledY, 16, 16, 256, 256);
+                graphics.blit(GuiPipeline.TEXTURED, background, guiX + slot.x, guiY + slot.y, smDisabledX, smDisabledY, 16, 16, 256, 256);
         }
     }
 
     @Override
-    protected void extractSlot (GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY) {
-        if (!(slot instanceof SlotDrawer)) {
-            super.extractSlot(graphics, slot, mouseX, mouseY);
-            return;
+    protected void extractSlots (GuiGraphicsExtractor graphics) {
+        super.extractSlots(graphics);
+        for (Slot slot : menu.getStorageSlots()) {
+            if (slot instanceof SlotDrawer)
+                extractDrawerSlot(graphics, slot);
         }
+    }
 
+    protected void extractDrawerSlot (GuiGraphicsExtractor graphics, Slot slot) {
         ItemStack item = slot.getItem();
         if (item.isEmpty())
             return;
@@ -135,8 +138,8 @@ public class DrawerScreen extends AbstractContainerScreen<ContainerDrawers>
         if (stack.isBarVisible()) {
             int offX = x + 2;
             int offY = y + 13;
-            graphics.fill(RenderPipelines.GUI, offX, offY, offX + 13, offY + 2, -16777216);
-            graphics.fill(RenderPipelines.GUI, offX, offY, offX + stack.getBarWidth(), offY + 1, ARGB.opaque(stack.getBarColor()));
+            graphics.fill(GuiPipeline.DEFAULT, offX, offY, offX + 13, offY + 2, -16777216);
+            graphics.fill(GuiPipeline.DEFAULT, offX, offY, offX + stack.getBarWidth(), offY + 1, ARGB.opaque(stack.getBarColor()));
         }
     }
 
@@ -146,7 +149,7 @@ public class DrawerScreen extends AbstractContainerScreen<ContainerDrawers>
         if (f > 0.0F) {
             int y1 = y + Mth.floor(16.0F * (1.0F - f));
             int y2 = y1 + Mth.ceil(16.0F * f);
-            graphics.fill(RenderPipelines.GUI, x, y1, x + 16, y2, Integer.MAX_VALUE);
+            graphics.fill(GuiPipeline.DEFAULT, x, y1, x + 16, y2, Integer.MAX_VALUE);
         }
     }
 

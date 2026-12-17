@@ -3,7 +3,7 @@ package com.jaquadro.minecraft.storagedrawers.inventory;
 import com.jaquadro.minecraft.storagedrawers.ModConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -23,17 +23,17 @@ public class FramingTableScreen extends AbstractContainerScreen<ContainerFraming
     }
 
     @Override
-    protected void extractLabels (GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels (GuiGraphicsExtractor graphics) {
         graphics.text(this.font, this.title, 8, 6, 0xFF404040, false);
         graphics.text(this.font, this.inventory.getDisplayName().getString(), 8, this.imageHeight - 96 + 2, 0xFF404040, false);
     }
 
     @Override
-    public void extractBackground (GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+    public void extractBackground (GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
         int guiX = (width - imageWidth) / 2;
         int guiY = (height - imageHeight) / 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, background, guiX, guiY, 0, 0, imageWidth, imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, background, guiX, guiY, 0, 0, imageWidth, imageHeight, 256, 256);
     }
 }

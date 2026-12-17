@@ -85,12 +85,12 @@ public abstract class ContainerDrawers extends AbstractContainerMenu
         playerSlots = new ArrayList<>();
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 9; j++)
-                playerSlots.add(addSlot(new Slot(playerInventory, j + i * 9 + 9, InventoryX + j * 18, InventoryY + i * 18)));
+                playerSlots.add(addSlot(new Slot(playerInventory, j + i * 9 + 9, InventoryX + j * 18, InventoryY + i * 18, Slot.Section.INVENTORY)));
         }
 
         hotbarSlots = new ArrayList<>();
         for (int i = 0; i < 9; i++)
-            hotbarSlots.add(addSlot(new Slot(playerInventory, i, InventoryX + i * 18, HotbarY)));
+            hotbarSlots.add(addSlot(new Slot(playerInventory, i, InventoryX + i * 18, HotbarY, Slot.Section.HOTBAR)));
 
         isRemote = playerInventory.player.level().isClientSide();
     }

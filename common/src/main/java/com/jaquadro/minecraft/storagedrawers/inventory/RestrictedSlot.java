@@ -8,7 +8,7 @@ import org.jetbrains.annotations.NotNull;
 public class RestrictedSlot extends Slot
 {
     public RestrictedSlot (Container inventory, int slotIndex, int xDisplayPosition, int yDisplayPosition) {
-        super(inventory, slotIndex, xDisplayPosition, yDisplayPosition);
+        super(inventory, slotIndex, xDisplayPosition, yDisplayPosition, Slot.Section.CONTAINER);
     }
 
     @Override
