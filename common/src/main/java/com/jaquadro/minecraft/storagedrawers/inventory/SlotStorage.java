@@ -10,7 +10,7 @@ public class SlotStorage extends Slot
     private boolean missing = false;
 
     public SlotStorage (Container inventory, int index, int x, int y) {
-        super(inventory, index, x, y);
+        super(inventory, index, x, y, Slot.Section.CONTAINER);
     }
 
     public SlotStorage (Container inventory, int index, int x, int y, boolean missing) {

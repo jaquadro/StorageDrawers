@@ -20,7 +20,7 @@ public class SlotDrawer extends Slot
     private final IDrawer drawer;
 
     public SlotDrawer (ContainerDrawers container, IDrawerGroup drawerGroup, int index, int xPosition, int yPosition) {
-        super(emptyInventory, index, xPosition, yPosition);
+        super(emptyInventory, index, xPosition, yPosition, Slot.Section.CONTAINER);
         this.container = container;
         this.group = drawerGroup;
         this.drawer = group.getDrawer(index);

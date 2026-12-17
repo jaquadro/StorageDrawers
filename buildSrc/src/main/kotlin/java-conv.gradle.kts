@@ -25,6 +25,9 @@ java {
 @Suppress("UnstableApiUsage")
 repositories {
     mavenCentral()
+    maven("https://libraries.minecraft.net/") {
+        name = "Mojang Libraries"
+    }
     maven("https://maven.blamejared.com/") {
         name = "BlameJared"
         content {

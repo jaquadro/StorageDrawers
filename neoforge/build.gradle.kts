@@ -5,7 +5,7 @@ import net.darkhax.curseforgegradle.TaskPublishCurseForge
 
 plugins {
     id("modloader-conv")
-    id("net.neoforged.moddev") version ("2.0.147")
+    id("net.neoforged.moddev") version ("2.0.150")
     id("com.modrinth.minotaur")
 }
 

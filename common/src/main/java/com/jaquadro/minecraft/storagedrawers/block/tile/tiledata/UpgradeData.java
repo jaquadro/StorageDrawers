@@ -62,7 +62,7 @@ public class UpgradeData extends BlockEntityDataShim
 
     @NotNull
     public ItemStack getUpgrade (int slot) {
-        slot = Mth.clamp(slot, 0, upgrades.length - 1);
+        slot = Math.clamp(slot, 0, upgrades.length - 1);
         return upgrades[slot];
     }
 
@@ -80,7 +80,7 @@ public class UpgradeData extends BlockEntityDataShim
     }
 
     public boolean setUpgrade (int slot, @NotNull ItemStack upgrade) {
-        slot = Mth.clamp(slot, 0, upgrades.length - 1);
+        slot = Math.clamp(slot, 0, upgrades.length - 1);
 
         if (!upgrade.isEmpty()) {
             upgrade = upgrade.copy();
@@ -144,7 +144,7 @@ public class UpgradeData extends BlockEntityDataShim
     }
 
     public boolean canRemoveUpgrade (int slot) {
-        slot = Mth.clamp(slot, 0, upgrades.length - 1);
+        slot = Math.clamp(slot, 0, upgrades.length - 1);
         return !upgrades[slot].isEmpty();
     }
 

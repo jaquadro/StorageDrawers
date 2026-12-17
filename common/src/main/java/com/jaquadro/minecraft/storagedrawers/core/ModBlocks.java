@@ -18,7 +18,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -202,11 +202,11 @@ public final class ModBlocks
 
     public static final RegistryEntry<BlockKeyButton>
         KEYBUTTON_DRAWER = BLOCKS.register("keybutton_drawer",
-        () -> new BlockKeyButton(KeyType.DRAWER, Properties.of().setId(modKey("keybutton_drawer")).sound(SoundType.STONE))),
+        () -> new BlockKeyButton(KeyType.DRAWER, Properties.of().setId(modKey("keybutton_drawer")).sound(BlockSoundSets.STONE))),
         KEYBUTTON_QUANTIFY = BLOCKS.register("keybutton_quantify",
-            () -> new BlockKeyButton(KeyType.QUANTIFY, Properties.of().setId(modKey("keybutton_quantify")).sound(SoundType.STONE))),
+            () -> new BlockKeyButton(KeyType.QUANTIFY, Properties.of().setId(modKey("keybutton_quantify")).sound(BlockSoundSets.STONE))),
         KEYBUTTON_CONCEALMENT = BLOCKS.register("keybutton_concealment",
-            () -> new BlockKeyButton(KeyType.CONCEALMENT, Properties.of().setId(modKey("keybutton_concealment")).sound(SoundType.STONE)));
+            () -> new BlockKeyButton(KeyType.CONCEALMENT, Properties.of().setId(modKey("keybutton_concealment")).sound(BlockSoundSets.STONE)));
 
     private ModBlocks() {}
 
@@ -343,7 +343,7 @@ public final class ModBlocks
     }
 
     static Properties getWoodenBlockProperties() {
-        return Properties.of().sound(SoundType.WOOD).strength(3f, 4f);
+        return Properties.of().sound(BlockSoundSets.WOOD).strength(3f, 4f);
     }
 
     static Properties getWoodenDrawerBlockProperties() {
@@ -351,7 +351,7 @@ public final class ModBlocks
     }
 
     static Properties getStoneBlockProperties() {
-        return Properties.of().sound(SoundType.STONE).strength(4f, 5f);
+        return Properties.of().sound(BlockSoundSets.STONE).strength(4f, 5f);
     }
 
     static Properties getStoneDrawerBlockProperties() {

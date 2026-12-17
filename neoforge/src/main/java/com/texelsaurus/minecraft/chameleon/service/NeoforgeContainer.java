@@ -3,6 +3,7 @@ package com.texelsaurus.minecraft.chameleon.service;
 import com.texelsaurus.minecraft.chameleon.inventory.ContainerContent;
 import com.texelsaurus.minecraft.chameleon.inventory.ContainerContentSerializer;
 import com.texelsaurus.minecraft.chameleon.inventory.ContentMenuProvider;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
@@ -10,6 +11,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
+import net.neoforged.neoforge.common.extensions.IMenuProviderExtension;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import org.jetbrains.annotations.Nullable;
 
@@ -29,15 +31,17 @@ public class NeoforgeContainer implements ChameleonContainer
 
     @Override
     public <C extends ContainerContent<C>> void openMenu (Player player, ContentMenuProvider<C> menuProvider) {
-        player.openMenu(new PlatformContainerFactory<>(menuProvider), buf -> {
-            C content = menuProvider.createContent((ServerPlayer) player);
-            if (content != null)
-                content.serializer().to(buf, content);
-        });
+        player.openMenu(new PlatformContainerFactory<>(menuProvider, (ServerPlayer) player));
     }
 
-    private record PlatformContainerFactory<T extends ContainerContent<T>> (ContentMenuProvider<T> provider) implements MenuProvider
+    private record PlatformContainerFactory<T extends ContainerContent<T>> (ContentMenuProvider<T> provider, ServerPlayer serverPlayer) implements MenuProvider, IMenuProviderExtension
     {
+        @Override
+        public void writeClientSideData (AbstractContainerMenu menu, RegistryFriendlyByteBuf buf) {
+            T content = provider.createContent(serverPlayer);
+            if (content != null)
+                content.serializer().to(buf, content);
+        }
         @Override
         public Component getDisplayName () {
             return provider.getDisplayName();

@@ -5,7 +5,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -127,14 +127,14 @@ public class ClientKeyringTooltip implements ClientTooltipComponent
         boolean selected = itemIndex == this.contents.getSelectedItem();
         ItemStack item = items.get(itemIndex);
         if (selected)
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_HIGHLIGHT_BACK_SPRITE, pX, pY, SLOT_SIZE, SLOT_SIZE);
+            graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_HIGHLIGHT_BACK_SPRITE, pX, pY, SLOT_SIZE, SLOT_SIZE);
         else
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_BACKGROUND_SPRITE, pX, pY, SLOT_SIZE, SLOT_SIZE);
+            graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_BACKGROUND_SPRITE, pX, pY, SLOT_SIZE, SLOT_SIZE);
 
         graphics.item(item, pX + SLOT_MARGIN, pY + SLOT_MARGIN, renderIndex);
         graphics.itemDecorations(font, item, pX + SLOT_MARGIN, pY + SLOT_MARGIN);
         if (selected)
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_HIGHLIGHT_FRONT_SPRITE, pX, pY, 24, 24);
+            graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_HIGHLIGHT_FRONT_SPRITE, pX, pY, 24, 24);
     }
 
     private void drawSelectedItemTooltip(Font font, GuiGraphicsExtractor graphics, int pX, int pY, int pW) {
@@ -144,7 +144,7 @@ public class ClientKeyringTooltip implements ClientTooltipComponent
             int textWidth = font.width(hoverComponent.getVisualOrderText());
             int textOffset = pX + pW / 2 - 12;
             ClientTooltipComponent tooltip = ClientTooltipComponent.create(hoverComponent.getVisualOrderText());
-            graphics.tooltip(font, List.of(tooltip), textOffset - textWidth / 2, pY - 15, DefaultTooltipPositioner.INSTANCE, item.get(DataComponents.TOOLTIP_STYLE), true);
+            graphics.tooltip(font, List.of(tooltip), textOffset - textWidth / 2, pY - 15, DefaultTooltipPositioner.INSTANCE, item.get(DataComponents.TOOLTIP_STYLE), 0);
         }
 
     }

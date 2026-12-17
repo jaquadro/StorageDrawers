@@ -131,7 +131,7 @@ public class BlockKeyButton  extends FaceAttachedHorizontalDirectionalBlock
     }
 
     protected SoundEvent getSound(boolean clickOn) {
-        return clickOn ? BlockSetType.OAK.buttonClickOn() : BlockSetType.OAK.buttonClickOff();
+        return clickOn ? BlockSetType.DEFAULT_WOOD.buttonClickOn() : BlockSetType.DEFAULT_WOOD.buttonClickOff();
     }
 
     @Override
