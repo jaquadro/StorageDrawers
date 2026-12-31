@@ -41,7 +41,7 @@ public class UpgradeDetachedDrawerRecipe extends CustomRecipe
         if (ctx == null)
             return ItemStack.EMPTY;
 
-        ItemStack ret = ctx.drawer.copy();
+        ItemStack ret = ctx.drawer.copyWithCount(1);
         CustomData cdata = ret.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
         DetachedDrawerData data = new DetachedDrawerData(access, cdata.copyTag());
         int cap = data.getStorageMultiplier();
