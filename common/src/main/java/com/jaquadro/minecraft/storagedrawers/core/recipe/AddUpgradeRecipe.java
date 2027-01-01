@@ -39,7 +39,7 @@ public class AddUpgradeRecipe extends CustomRecipe
         Context ctx = findContext(inv, registries);
         if (ctx == null)
             return ItemStack.EMPTY;
-        ItemStack ret = ctx.drawer.copy();
+        ItemStack ret = ctx.drawer.copyWithCount(1);
 
         CustomData blockData = ret.get(DataComponents.BLOCK_ENTITY_DATA);
         if (blockData != null) {
